@@ -28,6 +28,11 @@ set(PNGLIB_SHARED_VERSION ${PNGLIB_ABI_VERSION}.${PNGLIB_REVISION}.${PNGLIB_SUBR
 project(libpng
         VERSION ${PNGLIB_VERSION}
         LANGUAGES C)
+		
+if(MSVC)
+	set(CMAKE_MSVC_RUNTIME_LIBRARY
+        "MultiThreaded$<$<CONFIG:Debug>:Debug>")
+endif()
 
 include(CheckCSourceCompiles)
 include(CheckLibraryExists)
